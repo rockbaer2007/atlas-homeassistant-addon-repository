@@ -1,3 +1,4 @@
+import { sidebarPluginUrl, inferSidebarAddon } from "../plugin-hub/sidebar-links.js";
 import {
   createRuntimePluginAdministrationView,
   createRuntimePluginInstallPackage,
@@ -334,6 +335,8 @@ const translations = {
     "heading.policy": "Plugin access policy",
     "heading.addPluginRepository": "Add ATLAS repository",
     "heading.pluginGenerator": "Plugin generator",
+    "label.sidebarAddon": "ATLAS app slug",
+    "message.sidebarIngress": "For Ingress, install or update the ATLAS Runtime integration to 0.1.307 or newer. The stable sidebar URL starts the HA session automatically. Keep dashboard names and replace only URLs. Enter the app slug if detection is unavailable.",
     "heading.sidebarPluginDialog": "Plugin sidebar entry",
     "button.createPlugin": "Create plugin",
     "button.openPluginManager": "Open Plugin Manager",
@@ -590,6 +593,8 @@ const translations = {
     "heading.policy": "Plugin-Zugriffsregel",
     "heading.addPluginRepository": "ATLAS Repository hinzufügen",
     "heading.pluginGenerator": "Plugin-Generator",
+    "label.sidebarAddon": "ATLAS-App-Kennung",
+    "message.sidebarIngress": "Für Ingress die Integration ATLAS Runtime ab 0.1.307 installieren oder aktualisieren. Die stabile Seitenleisten-URL stellt die HA-Sitzung automatisch her. Dashboard-Namen beibehalten und nur URLs ersetzen. Die App-Kennung bei Bedarf eintragen.",
     "heading.sidebarPluginDialog": "Plugin als Seitenleisteneintrag",
     "button.createPlugin": "Plugin erstellen",
     "button.openPluginManager": "Plugin-Manager öffnen",
@@ -846,6 +851,8 @@ const translations = {
     "heading.policy": "Règles d’accès des plugins",
     "heading.addPluginRepository": "Ajouter un dépôt ATLAS",
     "heading.pluginGenerator": "Générateur de plugins",
+    "label.sidebarAddon": "Identifiant de l’application ATLAS",
+    "message.sidebarIngress": "Pour Ingress, installer ou mettre à jour ATLAS Runtime à partir de 0.1.307. L’URL stable établit automatiquement la session HA. Conserver les noms des tableaux de bord et remplacer seulement leurs URL. Saisir l’identifiant si nécessaire.",
     "heading.sidebarPluginDialog": "Entrée du plugin dans la barre latérale",
     "button.createPlugin": "Créer un plugin",
     "button.openPluginManager": "Ouvrir le gestionnaire de plugins",
@@ -4013,6 +4020,10 @@ function createPluginNavigationUrl(plugin) {
     return "";
   }
 
+  if (isAppRouteSurface() && !/^[a-z][a-z0-9+.-]*:/i.test(entry) && !entry.startsWith('//')) {
+    return appendThemeSearch(createAppRouteNavigationUrl(entry));
+  }
+
   try {
     const appUrl = new URL(lastAppRuntime?.urls?.app ?? createPortNavigationUrl(4176, "/"), window.location.href);
     appUrl.pathname = "/";
@@ -4028,11 +4039,9 @@ function createPluginNavigationUrl(plugin) {
 }
 
 function createPluginPanelIframeUrl(plugin) {
-  if (![FileStudioPluginId, AutomationExporterPluginId, TerminalPluginId].includes(plugin?.id)) {
-    return createPluginNavigationUrl(plugin);
-  }
-  const path = `/launch/${encodeURIComponent(plugin.id)}`;
-  return appendThemeSearch(createPortNavigationUrl(4176, path, createThemeSearch()));
+  return sidebarPluginUrl({ runtimeUrl: isAppRouteSurface() ? createAppRouteNavigationUrl('/') : createPortNavigationUrl(4176, '/'), pluginId: plugin?.id,
+    addonSlug: document.querySelector('#sidebar-addon-slug')?.value || inferSidebarAddon(window),
+    language: currentLanguage, theme: currentThemePreference });
 }
 
 function createPluginSidebarIcon(plugin) {
@@ -4088,8 +4097,8 @@ function createSidebarPluginEntry(plugin) {
   const yamlCode = document.createElement("code");
   const action = document.createElement("button");
   const name = localizedPluginText(plugin, "name", plugin.id);
-  const url = createPluginNavigationUrl(plugin);
-  const panelIframeUrl = createPluginPanelIframeUrl(plugin);
+  const url = createPluginPanelIframeUrl(plugin);
+  const panelIframeUrl = url;
   const icon = createPluginSidebarIcon(plugin);
   const panelId = createPanelIframeId(plugin, name);
   const panelIframeYaml = panelIframeUrl ? createPanelIframeYaml({ panelId, name, url: panelIframeUrl, icon }) : "";
@@ -4803,3 +4812,9 @@ forgetAdminToken.addEventListener("click", () => {
   persistConfiguration();
   adminSaveState.textContent = t("message.tokenForgotten");
 });
+
+const sidebarAddonInput = document.querySelector("#sidebar-addon-slug");
+if (sidebarAddonInput) {
+  sidebarAddonInput.value = inferSidebarAddon(window);
+  sidebarAddonInput.addEventListener("input", () => renderSidebarPluginEntries());
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.336
+
+- Stable HA sidebar URLs establish and renew Ingress sessions before loading plugins.
+- Resolve current Ingress and plugin entry paths at launch; preserve dashboard IDs, settings and plugin data.
+- Fix sidebar URL generation for every plugin, including Icon Library and Icon Studio, without hard-coded ports or stale Ingress prefixes.
+
 ## 0.1.335
 
 - Shared full-width plugin header and workspace styling for Terminal and File Studio, matching the external Icon Library and Icon Studio updates.

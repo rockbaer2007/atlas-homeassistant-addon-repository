@@ -1718,6 +1718,8 @@
             <p data-i18n="message.sidebarPluginDialogHint">Prepare a Home Assistant Webpage dashboard entry for an ATLAS plugin.</p>
           </div>
         </div>
+        <label><span data-i18n="label.sidebarAddon">ATLAS app slug</span> <input id="sidebar-addon-slug" placeholder="local_atlas" autocomplete="off" pattern="[a-z0-9][a-z0-9_-]{1,127}"></label>
+        <p data-i18n="message.sidebarIngress">For Ingress, install or update the ATLAS Runtime integration to 0.1.307 or newer. The stable sidebar URL starts the HA session automatically. Keep existing dashboard names and replace only their URLs. Enter the app slug when it cannot be detected.</p>
         <div id="sidebar-plugin-list" class="sidebar-plugin-list"></div>
         <ol class="sidebar-guide">
           <li data-i18n="guide.sidebarStep1">Open Home Assistant Settings > Dashboards.</li>

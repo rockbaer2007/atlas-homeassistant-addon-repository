@@ -1,3 +1,4 @@
+import { sidebarPluginUrl, inferSidebarAddon } from "./sidebar-links.js";
 const pluginGrid = document.querySelector("#plugin-grid");
 const pluginSummary = document.querySelector("#plugin-summary");
 const openSidebarDialog = document.querySelector("#open-sidebar-dialog");
@@ -18,6 +19,8 @@ const translations = {
   en: {
     "page.title": "ATLAS Plugin Hub",
     "heading.hub": "Plugin Hub",
+    "label.sidebarAddon": "ATLAS app slug",
+    "message.sidebarIngress": "For Ingress, install or update the ATLAS Runtime integration to 0.1.307 or newer. The stable sidebar URL starts the HA session automatically. Keep dashboard names and replace only URLs. Enter the app slug if detection is unavailable.",
     "heading.sidebarDialog": "Plugin sidebar entry",
     "link.admin": "Administration",
     "link.sidebarHelper": "Open sidebar dialog",
@@ -63,6 +66,8 @@ const translations = {
   de: {
     "page.title": "ATLAS Plugin-Hub",
     "heading.hub": "Plugin Hub",
+    "label.sidebarAddon": "ATLAS-App-Kennung",
+    "message.sidebarIngress": "Für Ingress die Integration ATLAS Runtime ab 0.1.307 installieren oder aktualisieren. Die stabile Seitenleisten-URL stellt die HA-Sitzung automatisch her. Dashboard-Namen beibehalten und nur URLs ersetzen. Die App-Kennung bei Bedarf eintragen.",
     "heading.sidebarDialog": "Plugin als Seitenleisteneintrag",
     "link.admin": "Administration",
     "link.sidebarHelper": "Seitenleisten-Dialog öffnen",
@@ -108,6 +113,8 @@ const translations = {
   fr: {
     "page.title": "Hub des plugins ATLAS",
     "heading.hub": "Hub des plugins",
+    "label.sidebarAddon": "Identifiant de l’application ATLAS",
+    "message.sidebarIngress": "Pour Ingress, installer ou mettre à jour ATLAS Runtime à partir de 0.1.307. L’URL stable établit automatiquement la session HA. Conserver les noms des tableaux de bord et remplacer seulement leurs URL. Saisir l’identifiant si nécessaire.",
     "heading.sidebarDialog": "Entrée du plugin dans la barre latérale",
     "link.admin": "Administration",
     "link.sidebarHelper": "Ouvrir l’aide de la barre latérale",
@@ -513,7 +520,7 @@ function createPluginCard(plugin) {
         ? t("button.noLaunchPage")
       : t("button.disabled");
   if (launchable) {
-    body.append(createSidebarUrlDetails(sidebarActionUrl));
+    body.append(createSidebarUrlDetails(createPluginSidebarUrl(plugin)));
     action.href = sidebarActionUrl;
   } else {
     action.href = "#";
@@ -648,13 +655,9 @@ function translatePluginStatus(status) {
 }
 
 function createPluginSidebarUrl(plugin) {
-  if (plugin?.id === HomeAssistantCardEditorPluginId) {
-    return appendHubStateSearch(createAppUrl("editor"));
-  }
-  if ([FileStudioPluginId, AutomationExporterPluginId, TerminalPluginId].includes(plugin?.id)) {
-    return appendHubStateSearch(createPluginLaunchEndpoint(plugin));
-  }
-  return createPluginActionUrl(plugin?.entryUrl, createKnownPluginEntryPath(plugin));
+  return sidebarPluginUrl({ runtimeUrl: createAppUrl(''), pluginId: plugin?.id,
+    addonSlug: document.querySelector('#sidebar-addon-slug')?.value || inferSidebarAddon(window),
+    language: currentLanguage, theme: readThemePreferenceFromLocation() || 'auto' });
 }
 
 function createPluginLaunchEndpoint(plugin) {
@@ -759,3 +762,9 @@ for (const button of languageButtons) {
 
 openSidebarDialog.addEventListener("click", openPluginSidebarDialog);
 closeSidebarDialog.addEventListener("click", closePluginSidebarDialog);
+
+const sidebarAddonInput = document.querySelector("#sidebar-addon-slug");
+if (sidebarAddonInput) {
+  sidebarAddonInput.value = inferSidebarAddon(window);
+  sidebarAddonInput.addEventListener("input", () => renderSidebarPluginEntries(lastPlugins));
+}
