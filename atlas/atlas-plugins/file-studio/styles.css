@@ -25,10 +25,10 @@
   --atlas-on-accent: #ffffff;
   --atlas-danger-soft: #fee2e2;
   --atlas-danger-text: #991b1b;
-  --tree-width: 300px;
-  --folder-width: 360px;
+  --tree-width: 240px;
+  --folder-width: 300px;
   --studio-height: clamp(820px, calc(100vh - 240px), 1024px);
-  --studio-width: min(100%, 1900px);
+  --studio-width: 100%;
   --editor-font-size: 14px;
   --image-preview-width: 70vw;
   --image-preview-height: 70vh;
@@ -40,8 +40,8 @@
   --studio-height: max(820px, calc(100vh - 240px));
 }
 
-:root[data-width-limit="off"] {
-  --studio-width: 100%;
+:root[data-width-limit="on"] {
+  --studio-width: min(100%, 1900px);
 }
 
 :root[data-theme="dark"] {
@@ -557,6 +557,7 @@ body.is-resizing .splitter {
 .svg-icon-button.icon-word-wrap::before { mask-image: url("icons/word-wrap.svg"); }
 .svg-icon-button.icon-zoom-in::before { mask-image: url("icons/zoom-in.svg"); }
 .svg-icon-button.icon-zoom-out::before { mask-image: url("icons/zoom-out.svg"); }
+.svg-icon-button.icon-open-icon-studio::before { mask-image: url("icons/open-icon-studio.svg"); }
 .svg-icon-button.icon-search::before { mask-image: url("icons/search.svg"); }
 .svg-icon-button.icon-hidden::before { mask-image: url("icons/eye.svg"); }
 .svg-icon-button.icon-rename::before { mask-image: url("icons/rename.svg"); }

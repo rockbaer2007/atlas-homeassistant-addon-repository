@@ -5,16 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ATLAS Terminal</title>
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="plugin-chrome.css">
+    <script src="plugin-chrome.js" defer></script>
     <link rel="stylesheet" href="app.bundle.css">
   </head>
   <body>
-    <main class="terminal-shell">
-      <header class="toolbar">
+    <main class="terminal-shell atlas-shell">
+      <header class="toolbar atlas-header">
         <div class="brand">
           <span class="brand-mark">&gt;_</span>
-          <div><p class="eyebrow">ATLAS Plugin</p><h1>Terminal</h1></div>
+          <div><p class="eyebrow">ATLAS Plugin</p><h1>ATLAS Terminal</h1></div>
         </div>
-        <div class="toolbar-controls">
+        <div class="toolbar-controls atlas-header-actions">
+          <div class="plugin-hub-language">
+            <a id="open-hub" class="button hub-button" href="../../hub">Plugin Hub</a>
+            <div class="language-control" role="group" aria-label="Language / Sprache / Langue">
+              <button type="button" data-language="de" aria-pressed="true">DE</button>
+              <button type="button" data-language="en" aria-pressed="false">EN</button>
+              <button type="button" data-language="fr" aria-pressed="false">FR</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <div class="toolbar-controls atlas-workspace-toolbar">
           <label class="target-control"><span data-i18n="targetLabel">Ziel</span>
             <select id="target-select"><option value="local">ATLAS lokal</option></select>
           </label>
@@ -26,16 +39,7 @@
           </label>
           <button id="connect" class="button primary" type="button" data-i18n="connect">Verbinden</button>
           <button id="disconnect" class="button" type="button" data-i18n="disconnect" disabled>Trennen</button>
-          <div class="plugin-hub-language">
-            <a id="open-hub" class="button hub-button" href="../../hub">Plugin Hub</a>
-            <div class="language-control" role="group" aria-label="Language / Sprache / Langue">
-              <button type="button" data-language="de" aria-pressed="true">DE</button>
-              <button type="button" data-language="en" aria-pressed="false">EN</button>
-              <button type="button" data-language="fr" aria-pressed="false">FR</button>
-            </div>
-          </div>
-        </div>
-      </header>
+      </div>
       <details class="connection-panel" id="connection-panel">
         <summary data-i18n="tokenSettings">Token-Einstellungen</summary>
         <div class="connection-content">

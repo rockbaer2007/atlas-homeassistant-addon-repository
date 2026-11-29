@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.335
+
+- Shared full-width plugin header and workspace styling for Terminal and File Studio, matching the external Icon Library and Icon Studio updates.
+- Consistent theme controls, Plugin Hub and DE/EN/FR positioning; File Studio panels can be hidden independently.
+- Existing plugin data, connection settings and saved layouts remain intact.
+
 ## 0.1.334
 
 - Put the explicit project confirmation directly below project actions, focus/scroll the preview into view and announce it in DE/EN/FR.

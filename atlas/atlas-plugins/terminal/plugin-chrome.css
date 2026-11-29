@@ -1,0 +1,51 @@
+/* Shared ATLAS plugin chrome. Distributed verbatim with each standalone plugin. */
+:root {
+  --chrome-bg: #0f1417; --chrome-panel: #171f23; --chrome-soft: #11191d;
+  --chrome-text: #f7fcfd; --chrome-muted: #c3d3d8; --chrome-border: #2f4046; --chrome-accent: #2dd4bf;
+}
+:root[data-atlas-theme="light"] {
+  --chrome-bg: #f5f7fb; --chrome-panel: #fff; --chrome-soft: #f0f4f7;
+  --chrome-text: #172033; --chrome-muted: #536079; --chrome-border: #cbd5e1; --chrome-accent: #0f766e;
+}
+:root[data-atlas-theme] {
+  color-scheme: dark;
+  --bg: var(--chrome-bg); --panel: var(--chrome-panel); --panel-soft: var(--chrome-soft);
+  --surface: var(--chrome-panel); --surface-2: var(--chrome-soft); --border: var(--chrome-border); --line: var(--chrome-border);
+  --text: var(--chrome-text); --muted: var(--chrome-muted); --accent: var(--chrome-accent);
+  --atlas-bg: var(--chrome-bg); --atlas-panel: var(--chrome-panel); --atlas-panel-soft: var(--chrome-soft);
+  --atlas-text: var(--chrome-text); --atlas-muted: var(--chrome-muted); --atlas-border: var(--chrome-border);
+  --atlas-accent: var(--chrome-accent); --atlas-link: var(--chrome-accent);
+  color: var(--chrome-text); background: var(--chrome-bg); font: 14px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
+}
+:root[data-atlas-theme="light"] { color-scheme: light; }
+body { margin: 0; padding: 0; background: var(--chrome-bg); color: var(--chrome-text); min-width: 0; }
+[hidden] { display: none !important; }
+.atlas-shell { box-sizing: border-box; width: 100%; max-width: none; margin: 0; padding: 16px; min-width: 0; }
+.atlas-shell.studio-shell { width: var(--studio-width, 100%); margin-inline: auto; }
+.atlas-header { display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; padding: 12px 16px; border: 1px solid var(--chrome-border); border-radius: 10px; background: var(--chrome-panel); }
+.atlas-header > :first-child { min-width: 0; flex: 1 1 280px; }
+.atlas-header h1 { margin: 0; font-size: 21px; line-height: 1.3; }
+.atlas-header .eyebrow { margin: 0 0 3px; font-size: 10px; color: var(--chrome-accent); }
+.atlas-header p:not(.eyebrow) { margin: 4px 0 0; color: var(--chrome-muted); font-size: 13px; }
+.atlas-header-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; margin-left: auto; }
+.atlas-header-actions .plugin-hub-language { display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 8px; }
+.atlas-header-actions .button, .atlas-header-actions > button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 12px; border: 1px solid var(--chrome-border); border-radius: 7px; background: var(--chrome-soft); color: var(--chrome-text); font: inherit; font-size: 12px; font-weight: 700; text-decoration: none; white-space: nowrap; cursor: pointer; }
+.atlas-header-actions :is(.language-control,.language-toggle,.languages,.atlas-theme-toggle,.theme-toggle) { display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 4px; padding: 4px; margin: 0; border: 1px solid var(--chrome-border); border-radius: 8px; background: var(--chrome-soft); }
+.atlas-header-actions :is(.language-control,.language-toggle,.languages,.atlas-theme-toggle,.theme-toggle) button { width: 42px; min-width: 42px; height: 30px; min-height: 30px; padding: 0; border: 0; border-radius: 5px; background: transparent; color: var(--chrome-muted); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.atlas-header-actions button[aria-pressed="true"], .atlas-header-actions .is-active { background: var(--chrome-accent); color: var(--chrome-bg); }
+.atlas-header-actions :is(button,a):focus-visible { outline: 2px solid var(--chrome-accent); outline-offset: 2px; }
+.atlas-workspace-toolbar { display: flex; flex-wrap: wrap; align-items: end; justify-content: flex-start; gap: 8px; padding: 10px 12px; border: 1px solid var(--chrome-border); border-radius: 10px; background: var(--chrome-panel); }
+.atlas-shell :is(.panel,.studio-grid,#terminal) { border-radius: 10px; }
+:root[data-atlas-tree="hidden"] .file-tree, :root[data-atlas-tree="hidden"] [data-resize-pane="tree"],
+:root[data-atlas-folder="hidden"] .folder-panel, :root[data-atlas-folder="hidden"] [data-resize-pane="folder"] { display: none; }
+:root[data-atlas-tree="hidden"] .studio-grid { grid-template-columns: var(--folder-width) 8px minmax(0,1fr); }
+:root[data-atlas-folder="hidden"] .studio-grid { grid-template-columns: var(--tree-width) 8px minmax(0,1fr); }
+:root[data-atlas-tree="hidden"][data-atlas-folder="hidden"] .studio-grid { grid-template-columns: minmax(0,1fr); }
+@media(max-width: 760px) {
+  .atlas-shell { padding: 10px; }
+  .atlas-header { padding: 10px; gap: 10px; }
+  .atlas-header-actions { flex: 1 1 100%; justify-content: flex-end; width: 100%; }
+  .atlas-header .plugin-hub-language { margin-left: auto; }
+  .atlas-workspace-toolbar { align-items: stretch; }
+  :root[data-atlas-tree] .studio-grid { grid-template-columns: minmax(0,1fr); }
+}
