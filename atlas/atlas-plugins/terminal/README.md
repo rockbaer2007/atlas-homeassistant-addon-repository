@@ -17,6 +17,12 @@ The shell runs with the same operating-system permissions as the ATLAS server pr
 
 ## Optional Home Assistant SSH target
 
+From App 0.1.337 the standard local Linux prompt uses the actual user, short
+container hostname and current directory: `user@hostname:path#` for root or
+`user@hostname:path$` for other users. Home is abbreviated as `~`. Selected
+Oh My Posh themes and remote SSH prompts are retained, as are saved settings
+and tokens. This does not change container mounts or filesystem permissions.
+
 Configure `ATLAS_TERMINAL_SSH_HOST`, `ATLAS_TERMINAL_SSH_USER`, `ATLAS_TERMINAL_SSH_IDENTITY_FILE` and `ATLAS_TERMINAL_SSH_KNOWN_HOSTS` on the server to show the SSH target. Both the private key and known-hosts file must exist. Optionally set `ATLAS_TERMINAL_SSH_PORT` (default `22`). Host key verification is always enabled. Password login and arbitrary SSH destinations are not accepted from the browser.
 
 For Docker, mount the SSH key and `known_hosts` read-only into the container before enabling SSH. Add the terminal variables to the Compose environment or a protected `.env` file; never commit tokens or private keys.

@@ -1,5 +1,13 @@
 # ATLAS Home Assistant App
 
+## Terminal-Prompt / Terminal prompt / Invite du terminal — 0.1.337
+
+DE: Lokale Linux-Sitzungen zeigen den echten Benutzer, den kurzen Container-Hostnamen und das aktuelle Verzeichnis, zum Beispiel `root@container:/opt#`. `#` steht für root, `$` für normale Benutzer; das Home-Verzeichnis erscheint als `~`. Gespeicherte Einstellungen und Tokens, ausgewählte Oh-My-Posh-Themes und SSH-Prompts bleiben erhalten. Dateisystem und Freigaben ändern sich nicht.
+
+EN: Local Linux sessions display the real user, short container hostname and current directory, for example `root@container:/opt#`. Root uses `#`, other users `$`; home appears as `~`. Saved settings and tokens, selected Oh My Posh themes and remote SSH prompts are retained. Filesystem access and mounts are unchanged.
+
+FR : Les sessions Linux locales affichent l’utilisateur réel, le nom court du conteneur et le répertoire courant, par exemple `root@container:/opt#`. Root utilise `#`, les autres utilisateurs `$` ; le répertoire personnel apparaît sous la forme `~`. Les réglages et jetons enregistrés, les thèmes Oh My Posh sélectionnés et les invites SSH distantes sont conservés. Les accès au système de fichiers et les montages restent inchangés.
+
 Dies ist das erste Home-Assistant-App/Add-on-Paket für ATLAS. Es nutzt
 dieselbe Laufzeit wie die geprüfte Standalone-Docker-Vorschau:
 

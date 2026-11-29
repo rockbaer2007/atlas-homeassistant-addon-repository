@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.337
+
+- Standard local Linux prompt displays the real user, container hostname and current directory, with # for root and $ for other users.
+- Keep selected Oh My Posh themes, remote SSH prompts, credentials and saved terminal settings unchanged.
+- A configured SSH profile no longer prevents the standard prompt in local sessions.
+
 ## 0.1.336
 
 - Stable HA sidebar URLs establish and renew Ingress sessions before loading plugins.

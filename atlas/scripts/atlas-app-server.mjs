@@ -595,8 +595,8 @@ function createTerminalEnvironment(useSsh, useOhMyPosh = false) {
       delete env[key];
     }
   }
-  if (process.platform !== "win32" && !terminalSshHost && !useOhMyPosh) {
-    env.PS1 = "\\[\\e[38;5;39m\\] atlas \\w \\[\\e[38;5;82m\\]❯\\[\\e[0m\\] ";
+  if (process.platform !== "win32" && !useSsh && !useOhMyPosh) {
+    env.PS1 = "\\u@\\h:\\w\\$ ";
   }
   return env;
 }
